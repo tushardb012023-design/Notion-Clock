@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Notion Clock</title>
+    <style>
+        /* This section defines the look */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000; /* Pure black for Notion Dark Mode */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        #clock {
+            font-size: 18vw; /* Responsive scaling */
+            font-weight: 200;
+            letter-spacing: -0.02em;
+            /* Prevents the clock from 'shaking' when numbers change */
+            font-variant-numeric: tabular-nums; 
+        }
+
+        #date {
+            font-size: 4vw;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 10px;
+            color: #888888; /* Subtle grey for the date */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00:00</div>
+    <div id="date">LOADING...</div>
+
+    
+
+    <script>
+        /* This section defines the movement */
+        function updateWidget() {
+            const now = new Date();
+            
+            // Format Time
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+            
+            // Format Date
+            const options = { weekday: 'short', month: 'short', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Run immediately and then every second
+        updateWidget();
+        setInterval(updateWidget, 1000);
+    </script>
+</body>
+</html>
